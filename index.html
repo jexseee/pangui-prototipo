@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pangui AR — Prototipo</title>
+  <meta name="description" content="Pangui AR: cámara + PNG + guiones por ubicación (offline)"/>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    html,body{margin:0;padding:0;height:100%;font-family:Inter,Arial;background:#000;color:#fff;overflow:hidden;}
+    /* UI */
+    #ui { position: fixed; bottom:16px; left:8px; right:8px; margin:auto; width:calc(100% - 16px);
+           background: rgba(0,0,0,0.55); padding:12px; border-radius:12px; text-align:center; backdrop-filter: blur(4px);}
+    #title{font-weight:700;margin-bottom:4px;}
+    .btn{display:inline-block;margin:6px;padding:8px 12px;border-radius:8px;background:#1f6feb;color:#fff;text-decoration:none;font-weight:600;}
+    #offlineNotice{display:none;color:#ffcc00;margin-top:6px;}
+  </style>
+
+  <!-- A-Frame + AR.js (para abrir cámara y render plano) -->
+  <script src="https://aframe.io/releases/1.4.1/aframe.min.js"></script>
+  <script src="https://cdn.rawgit.com/jeromeetienne/AR.js/2.2.1/aframe/build/aframe-ar.js"></script>
+</head>
+<body>
+  <!-- Escena AR: usa la cámara (webcam) -->
+  <a-scene embedded arjs='sourceType: webcam; debugUIEnabled: false;'>
+    <a-entity camera></a-entity>
+
+    <!-- Pangui como imagen PNG (plano) -->
+    <a-image id="pangui"
+             src="assets/pangui.png"
+             position="0 0 -1.5"
+             width="1.1" height="1.1"
+             transparent="true"
+             animation="property: rotation; to: 0 360 0; loop: true; dur: 8000; easing: linear;">
+    </a-image>
+
+    <!-- Texto 3D -->
+    <a-text id="text3d" value="Cargando..." position="0 -0.9 -1.5" width="2"></a-text>
+  </a-scene>
+
+  <!-- UI superpuesta -->
+  <div id="ui" role="region" aria-label="Instrucciones Pangui">
+    <div id="title">Pangui — Preparación ante sismos</div>
+    <div>Ubicación: <strong id="locName">Desconocida</strong></div>
+    <div id="msg" style="margin-top:6px">Cargando instrucciones...</div>
+    <div style="margin-top:8px">
+      <a id="speakBtn" class="btn" href="#">🔊 Voz</a>
+      <a id="guideBtn" class="btn" href="#">📋 Guía</a>
+    </div>
+    <div id="offlineNotice">Modo offline activo</div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').then(()=>console.log('sw registrado')).catch(e=>console.warn(e));
+    }
+  </script>
+</body>
+</html>

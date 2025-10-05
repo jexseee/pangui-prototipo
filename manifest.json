@@ -1,0 +1,9 @@
+{
+  "name": "Pangui AR - Prototipo",
+  "short_name": "Pangui",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#1f6feb",
+  "icons":[{"src":"assets/icon.png","sizes":"192x192","type":"image/png"}]
+}
